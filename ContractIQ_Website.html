@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ContractIQ — AI-Powered FIDIC Contract Review · Saudi Arabia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#0D1B2A; --navy2:#142231; --navy3:#1C2E42;
+  --blue:#1A6B9A; --sky:#4FA8D8;
+  --gold:#C9A44A; --gold2:#E8C068;
+  --cream:#F7F2EA; --white:#FFFFFF;
+  --text:#1A1A2E; --muted:#6B7A8D;
+  --green:#2D7D52; --green2:#E2F0EA;
+  --amber:#A06B10; --amber2:#FFF3D4;
+  --red:#9B2626; --red2:#FDEAEA;
+  --gray:#F4F6F8; --border:rgba(26,107,154,0.15);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden}
+h1,h2,h3{font-family:'Playfair Display',serif}
+code{font-family:'DM Mono',monospace}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.25rem 4rem;background:rgba(13,27,42,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,164,74,0.2)}
+.logo{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--gold2);letter-spacing:-0.02em;cursor:pointer}
+.logo span{color:var(--sky)}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.875rem;transition:color 0.2s;cursor:pointer}
+.nav-links a:hover{color:var(--gold2)}
+.nav-cta{background:var(--gold)!important;color:var(--navy)!important;padding:0.5rem 1.25rem;border-radius:4px;font-weight:500!important}
+.nav-cta:hover{background:var(--gold2)!important}
+.nav-user{display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:rgba(255,255,255,0.6)}
+.nav-user-dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+
+/* ── PAGES ── */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;padding:8rem 4rem 5rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 60% 50% at 70% 40%,rgba(26,107,154,0.18) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 20% 60%,rgba(201,164,74,0.08) 0%,transparent 60%)}
+.hero-grid-bg{position:absolute;inset:0;z-index:0;opacity:0.04;background-image:linear-gradient(rgba(255,255,255,0.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.6) 1px,transparent 1px);background-size:60px 60px}
+.hero-content{position:relative;z-index:1;max-width:680px}
+.eyebrow{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(201,164,74,0.12);border:1px solid rgba(201,164,74,0.3);border-radius:2px;padding:0.35rem 0.875rem;font-size:0.75rem;font-weight:500;color:var(--gold2);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.75rem}
+.eyebrow::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%}
+.hero h1{font-size:clamp(2.8rem,5vw,4.2rem);line-height:1.1;font-weight:700;margin-bottom:1.5rem}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero-desc{font-size:1.125rem;line-height:1.75;color:rgba(255,255,255,0.65);margin-bottom:2.5rem;font-weight:300;max-width:560px}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-stats{display:flex;gap:2.5rem;margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,0.1)}
+.stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--gold2);line-height:1}
+.stat-label{font-size:0.8rem;color:rgba(255,255,255,0.5);margin-top:0.25rem}
+.hero-card-wrap{position:absolute;right:4rem;top:50%;transform:translateY(-50%);z-index:1}
+.hero-card{background:rgba(28,46,66,0.85);border:1px solid rgba(79,168,216,0.25);border-radius:12px;padding:1.5rem;width:360px;backdrop-filter:blur(8px)}
+.hc-header{display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,0.08)}
+.hc-dot{width:10px;height:10px;border-radius:50%}
+.hc-title{font-size:0.78rem;color:rgba(255,255,255,0.5)}
+.cl-row{display:flex;align-items:center;justify-content:space-between;padding:0.55rem 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:0.8rem}
+.cl-row:last-of-type{border:none}
+.badge{font-size:0.7rem;font-weight:500;padding:0.2rem 0.6rem;border-radius:3px}
+.b-ok{background:var(--green2);color:var(--green)}
+.b-warn{background:var(--amber2);color:var(--amber)}
+.b-risk{background:var(--red2);color:var(--red)}
+.b-miss{background:#F0F0F0;color:#555}
+.risk-bar{margin-top:1rem;padding:0.75rem;background:rgba(232,91,91,0.1);border:1px solid rgba(232,91,91,0.2);border-radius:6px;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem}
+
+/* ── BUTTONS ── */
+.btn-primary{background:var(--gold);color:var(--navy);border:none;padding:0.875rem 2rem;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:0.9375rem;font-weight:500;cursor:pointer;transition:all 0.2s;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn-secondary{background:transparent;color:rgba(255,255,255,0.8);border:1px solid rgba(255,255,255,0.25);padding:0.875rem 2rem;border-radius:4px;font-family:'DM Sans',sans-serif;font-size:0.9375rem;cursor:pointer;transition:all 0.2s;text-decoration:none}
+.btn-secondary:hover{border-color:var(--sky);color:var(--sky)}
+.btn-full{width:100%}
+
+/* ── SECTIONS ── */
+section{padding:6rem 4rem}
+.s-label{font-size:0.72rem;font-weight:500;color:var(--gold);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.875rem}
+.s-title{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;line-height:1.2;margin-bottom:1rem}
+.s-desc{font-size:1rem;color:rgba(255,255,255,0.55);line-height:1.8;max-width:540px;font-weight:300}
+
+/* ── PRICING SECTION ── */
+.pricing-section{background:var(--navy2);padding:7rem 4rem;text-align:center}
+.pricing-section .s-title{font-size:clamp(2rem,3.5vw,3rem)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:960px;margin:3.5rem auto 0;text-align:left}
+.price-card{background:var(--navy3);border:1px solid rgba(79,168,216,0.15);border-radius:12px;padding:2rem;transition:all 0.25s;position:relative}
+.price-card.featured{border-color:var(--gold);transform:scale(1.03)}
+.price-card.featured::before{content:'BEST VALUE';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--navy);font-size:0.68rem;font-weight:700;padding:0.3rem 1rem;border-radius:20px;letter-spacing:0.08em;white-space:nowrap}
+.price-card:hover:not(.featured){border-color:rgba(201,164,74,0.3);transform:translateY(-3px)}
+.price-label{font-size:0.75rem;color:rgba(255,255,255,0.45);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.5rem}
+.price-name{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin-bottom:0.5rem}
+.price-amount{display:flex;align-items:baseline;gap:0.25rem;margin:1.25rem 0}
+.price-currency{font-size:1.2rem;color:var(--gold);font-weight:500;margin-top:0.3rem}
+.price-num{font-family:'Playfair Display',serif;font-size:3.2rem;font-weight:700;color:var(--gold2);line-height:1}
+.price-period{font-size:0.85rem;color:rgba(255,255,255,0.4)}
+.price-divider{height:1px;background:rgba(255,255,255,0.08);margin:1.25rem 0}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1.75rem}
+.price-features li{display:flex;align-items:flex-start;gap:0.6rem;font-size:0.85rem;color:rgba(255,255,255,0.7)}
+.price-features li::before{content:'✦';color:var(--gold);font-size:0.7rem;margin-top:0.2rem;flex-shrink:0}
+.price-features li.dim{color:rgba(255,255,255,0.3)}
+.price-features li.dim::before{color:rgba(255,255,255,0.2)}
+.money-back{margin-top:2.5rem;font-size:0.85rem;color:rgba(255,255,255,0.4)}
+
+/* ── AUTH MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:500;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--navy2);border:1px solid rgba(201,164,74,0.25);border-radius:16px;padding:2.5rem;width:100%;max-width:440px;position:relative}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;color:rgba(255,255,255,0.4);font-size:1.25rem;cursor:pointer;padding:0.25rem;line-height:1}
+.modal-close:hover{color:var(--white)}
+.modal-logo{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--gold2);margin-bottom:0.5rem}
+.modal-logo span{color:var(--sky)}
+.modal-title{font-size:1.3rem;font-weight:700;margin-bottom:0.35rem}
+.modal-sub{font-size:0.875rem;color:rgba(255,255,255,0.5);margin-bottom:2rem;line-height:1.6}
+.modal-tabs{display:flex;gap:0;margin-bottom:2rem;border-bottom:1px solid rgba(255,255,255,0.1)}
+.modal-tab{background:none;border:none;padding:0.75rem 1.25rem;font-family:'DM Sans',sans-serif;font-size:0.875rem;color:rgba(255,255,255,0.4);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all 0.2s}
+.modal-tab.active{color:var(--gold2);border-bottom-color:var(--gold)}
+.form-group{display:flex;flex-direction:column;gap:0.35rem;margin-bottom:1rem}
+.form-group label{font-size:0.78rem;color:rgba(255,255,255,0.45);letter-spacing:0.04em;text-transform:uppercase}
+.form-group input{background:rgba(13,27,42,0.7);border:1px solid rgba(79,168,216,0.2);border-radius:6px;padding:0.75rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.875rem;color:var(--white);outline:none;transition:border-color 0.2s;width:100%}
+.form-group input:focus{border-color:var(--sky)}
+.form-group input::placeholder{color:rgba(255,255,255,0.2)}
+.auth-btn{width:100%;background:var(--gold);color:var(--navy);border:none;padding:0.875rem;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:0.9375rem;font-weight:500;cursor:pointer;transition:all 0.2s;margin-top:0.5rem}
+.auth-btn:hover{background:var(--gold2)}
+.auth-divider{text-align:center;font-size:0.8rem;color:rgba(255,255,255,0.3);margin:1.25rem 0;position:relative}
+.auth-divider::before{content:'';position:absolute;left:0;top:50%;width:42%;height:1px;background:rgba(255,255,255,0.1)}
+.auth-divider::after{content:'';position:absolute;right:0;top:50%;width:42%;height:1px;background:rgba(255,255,255,0.1)}
+.auth-note{font-size:0.78rem;color:rgba(255,255,255,0.3);text-align:center;margin-top:1rem;line-height:1.5}
+.auth-error{background:var(--red2);border:1px solid rgba(155,38,38,0.4);border-radius:6px;padding:0.625rem 0.875rem;font-size:0.82rem;color:var(--red);margin-bottom:1rem;display:none}
+.auth-success{background:var(--green2);border:1px solid rgba(45,125,82,0.4);border-radius:6px;padding:0.625rem 0.875rem;font-size:0.82rem;color:var(--green);margin-bottom:1rem;display:none}
+
+/* ── PAYMENT GATE ── */
+.payment-gate{background:var(--navy);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:4rem 2rem}
+.gate-card{background:var(--navy2);border:1px solid rgba(201,164,74,0.25);border-radius:16px;padding:3rem;max-width:560px;width:100%;text-align:center}
+.gate-icon{font-size:3rem;margin-bottom:1.5rem}
+.gate-title{font-size:2rem;font-weight:700;margin-bottom:0.75rem}
+.gate-desc{font-size:0.95rem;color:rgba(255,255,255,0.55);line-height:1.7;margin-bottom:2rem;font-weight:300}
+.gate-price{display:flex;align-items:center;justify-content:center;gap:0.5rem;margin-bottom:2rem}
+.gate-price-num{font-family:'Playfair Display',serif;font-size:4rem;font-weight:700;color:var(--gold2);line-height:1}
+.gate-price-detail{text-align:left}
+.gate-price-currency{font-size:1.4rem;color:var(--gold);font-weight:500}
+.gate-price-label{font-size:0.85rem;color:rgba(255,255,255,0.4);margin-top:0.2rem}
+.gate-includes{text-align:left;background:rgba(13,27,42,0.5);border-radius:10px;padding:1.5rem;margin-bottom:2rem}
+.gate-includes-title{font-size:0.72rem;letter-spacing:0.1em;color:var(--sky);text-transform:uppercase;font-family:'DM Mono',monospace;margin-bottom:1rem}
+.gate-feature{display:flex;align-items:center;gap:0.75rem;font-size:0.875rem;color:rgba(255,255,255,0.7);margin-bottom:0.6rem}
+.gate-feature::before{content:'✦';color:var(--gold);font-size:0.7rem;flex-shrink:0}
+.gate-pay-btn{width:100%;background:var(--gold);color:var(--navy);border:none;padding:1.1rem 2rem;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:500;cursor:pointer;transition:all 0.2s;margin-bottom:0.875rem;display:flex;align-items:center;justify-content:center;gap:0.75rem}
+.gate-pay-btn:hover{background:var(--gold2);transform:translateY(-1px)}
+.gate-login-link{font-size:0.85rem;color:rgba(255,255,255,0.4);cursor:pointer;transition:color 0.2s}
+.gate-login-link span{color:var(--sky);text-decoration:underline;cursor:pointer}
+.gate-login-link span:hover{color:var(--gold2)}
+.gate-secure{display:flex;align-items:center;justify-content:center;gap:0.5rem;font-size:0.78rem;color:rgba(255,255,255,0.25);margin-top:1.25rem}
+
+/* ── DASHBOARD / TOOL ── */
+.dashboard{background:var(--navy3);min-height:100vh;padding-top:80px}
+.dash-header{background:var(--navy2);border-bottom:1px solid rgba(255,255,255,0.07);padding:1.5rem 3rem;display:flex;align-items:center;justify-content:space-between}
+.dash-title{font-size:1.1rem;font-weight:500}
+.dash-title span{color:var(--gold2)}
+.dash-user{display:flex;align-items:center;gap:1rem;font-size:0.85rem}
+.dash-avatar{width:34px;height:34px;border-radius:50%;background:rgba(201,164,74,0.2);border:1px solid rgba(201,164,74,0.3);display:flex;align-items:center;justify-content:center;font-size:0.8rem;color:var(--gold2);font-weight:500}
+.dash-body{padding:2rem 3rem;display:grid;grid-template-columns:320px 1fr;gap:2rem;align-items:start}
+.dash-config{background:var(--navy2);border:1px solid rgba(79,168,216,0.15);border-radius:12px;padding:1.75rem;position:sticky;top:100px}
+.config-title{font-size:0.72rem;letter-spacing:0.1em;color:var(--sky);text-transform:uppercase;font-family:'DM Mono',monospace;margin-bottom:1.25rem}
+.config-group{margin-bottom:1rem}
+.config-group label{font-size:0.78rem;color:rgba(255,255,255,0.45);letter-spacing:0.04em;text-transform:uppercase;display:block;margin-bottom:0.4rem}
+.config-group select,.config-group input{background:rgba(13,27,42,0.7);border:1px solid rgba(79,168,216,0.2);border-radius:6px;padding:0.65rem 0.875rem;font-family:'DM Sans',sans-serif;font-size:0.875rem;color:var(--white);outline:none;width:100%;transition:border-color 0.2s}
+.config-group select:focus,.config-group input:focus{border-color:var(--sky)}
+.upload-zone{border:2px dashed rgba(79,168,216,0.3);border-radius:10px;padding:2rem 1rem;text-align:center;cursor:pointer;transition:all 0.2s;background:rgba(26,107,154,0.04);margin-bottom:1rem}
+.upload-zone:hover{border-color:var(--sky);background:rgba(26,107,154,0.08)}
+.upload-icon-lg{font-size:2rem;margin-bottom:0.5rem}
+.upload-text{font-size:0.875rem;color:rgba(255,255,255,0.6);margin-bottom:0.25rem}
+.upload-sub-text{font-size:0.75rem;color:rgba(255,255,255,0.3)}
+.analyse-btn{width:100%;background:var(--gold);color:var(--navy);border:none;padding:0.875rem;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:500;cursor:pointer;transition:all 0.2s;margin-top:0.5rem}
+.analyse-btn:hover{background:var(--gold2)}
+.analyse-btn:disabled{opacity:0.5;cursor:not-allowed}
+.dash-results{background:var(--navy2);border:1px solid rgba(79,168,216,0.15);border-radius:12px;padding:1.75rem}
+.results-empty{text-align:center;padding:4rem 2rem}
+.results-empty-icon{font-size:3rem;opacity:0.3;margin-bottom:1rem}
+.results-empty-text{font-size:1rem;color:rgba(255,255,255,0.3);margin-bottom:0.5rem}
+.results-empty-sub{font-size:0.85rem;color:rgba(255,255,255,0.2)}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:0.75rem;margin-bottom:1.5rem}
+.kpi-c{border-radius:8px;padding:1rem;text-align:center}
+.kpi-n{font-size:2rem;font-weight:700;font-family:'Playfair Display',serif;line-height:1}
+.kpi-l{font-size:0.7rem;font-weight:500;margin-top:0.3rem;letter-spacing:0.04em;text-transform:uppercase}
+.overall-banner{padding:0.875rem 1rem;border-radius:8px;display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;font-size:0.9rem}
+.clause-result{border:1px solid rgba(255,255,255,0.07);border-radius:8px;margin-bottom:0.625rem;overflow:hidden}
+.clause-result-hdr{display:flex;align-items:center;justify-content:space-between;padding:0.875rem 1rem;cursor:pointer;background:rgba(255,255,255,0.02);transition:background 0.15s}
+.clause-result-hdr:hover{background:rgba(255,255,255,0.04)}
+.cr-left{display:flex;align-items:center;gap:0.75rem}
+.cr-num{font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--sky);min-width:44px}
+.cr-name{font-size:0.875rem;font-weight:500}
+.cr-body{display:none;padding:1rem;border-top:1px solid rgba(255,255,255,0.06);font-size:0.85rem;line-height:1.7}
+.cr-body.open{display:block}
+.cr-section{margin-bottom:0.875rem}
+.cr-section-lbl{font-size:0.7rem;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.35rem}
+.cr-section-text{color:rgba(255,255,255,0.7)}
+.cr-rec{background:var(--amber2);border-left:3px solid var(--amber);padding:0.75rem 0.875rem;border-radius:0;margin-top:0.75rem;font-size:0.82rem;color:var(--amber)}
+.cr-risk{background:var(--red2);border-left:3px solid var(--red);padding:0.625rem 0.875rem;border-radius:0;margin-top:0.5rem;font-size:0.8rem;font-weight:500;color:var(--red)}
+.cr-ok{background:var(--green2);border-left:3px solid var(--green);padding:0.625rem 0.875rem;border-radius:0;margin-top:0.5rem;font-size:0.8rem;color:var(--green)}
+.chevron{font-size:0.75rem;color:rgba(255,255,255,0.3);transition:transform 0.2s}
+.chevron.open{transform:rotate(180deg)}
+.spinner-wrap{text-align:center;padding:3rem}
+.spinner{display:inline-block;width:32px;height:32px;border:3px solid rgba(201,164,74,0.2);border-top-color:var(--gold);border-radius:50%;animation:spin 0.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner-msg{font-size:0.9rem;color:rgba(255,255,255,0.4);margin-top:1rem}
+.export-row{display:flex;gap:0.75rem;margin-top:1.5rem;flex-wrap:wrap}
+.export-btn{flex:1;background:none;border:1px solid rgba(255,255,255,0.15);border-radius:6px;padding:0.7rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.82rem;color:rgba(255,255,255,0.6);cursor:pointer;transition:all 0.15s;white-space:nowrap}
+.export-btn:hover{border-color:var(--sky);color:var(--sky)}
+
+/* ── FEATURES / KSA / HOW ── */
+.how-section{background:var(--navy2)}
+.how-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3.5rem;align-items:start}
+.step-item{display:flex;gap:1.25rem;padding:1.25rem 0;border-bottom:1px solid rgba(255,255,255,0.07)}
+.step-item:last-child{border:none}
+.step-num{width:34px;height:34px;border-radius:50%;background:rgba(201,164,74,0.1);border:1px solid rgba(201,164,74,0.3);display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--gold);flex-shrink:0;transition:all 0.2s}
+.step-item:hover .step-num{background:var(--gold);color:var(--navy)}
+.step-content h4{font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:500;margin-bottom:0.3rem}
+.step-content p{font-size:0.82rem;color:rgba(255,255,255,0.45);line-height:1.6;font-weight:300}
+.flow-visual{background:rgba(13,27,42,0.6);border:1px solid rgba(79,168,216,0.2);border-radius:12px;padding:1.75rem;position:sticky;top:6rem}
+.flow-mono{font-size:0.72rem;letter-spacing:0.08em;color:var(--sky);font-family:'DM Mono',monospace;margin-bottom:1.25rem}
+.fn{display:flex;align-items:center;gap:0.75rem;padding:0.65rem 0.875rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:6px;margin-bottom:0.4rem;font-size:0.8rem;color:rgba(255,255,255,0.7)}
+.fn-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.fa{text-align:center;color:rgba(255,255,255,0.2);margin:0.1rem 0;font-size:0.9rem}
+.fd{background:rgba(201,164,74,0.08);border:1px solid rgba(201,164,74,0.2);border-radius:6px;padding:0.65rem 0.875rem;margin:0.4rem 0}
+.fd-title{font-size:0.7rem;color:var(--gold);font-weight:500;margin-bottom:0.4rem;font-family:'DM Mono',monospace}
+.fd-badges{display:flex;gap:0.4rem;flex-wrap:wrap}
+.features-section{background:var(--navy)}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3rem}
+.feat-card{background:var(--navy3);border:1px solid rgba(79,168,216,0.1);border-radius:10px;padding:1.75rem;transition:all 0.25s;position:relative;overflow:hidden}
+.feat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity 0.25s}
+.feat-card:hover{border-color:rgba(201,164,74,0.25);transform:translateY(-2px)}
+.feat-card:hover::before{opacity:1}
+.feat-icon{font-size:1.3rem;margin-bottom:1rem}
+.feat-card h3{font-family:'DM Sans',sans-serif;font-size:0.9375rem;font-weight:500;margin-bottom:0.5rem}
+.feat-card p{font-size:0.82rem;color:rgba(255,255,255,0.45);line-height:1.65;font-weight:300}
+.ksa-section{background:var(--navy)}
+.ksa-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:3rem}
+.ksa-item{display:flex;gap:1rem;padding:1.1rem;background:rgba(28,46,66,0.5);border:1px solid rgba(201,164,74,0.1);border-radius:8px;margin-bottom:0.75rem;transition:border-color 0.2s}
+.ksa-item:hover{border-color:rgba(201,164,74,0.3)}
+.ksa-item h4{font-family:'DM Sans',sans-serif;font-size:0.875rem;font-weight:500;color:var(--gold2);margin-bottom:0.25rem}
+.ksa-item p{font-size:0.8rem;color:rgba(255,255,255,0.45);line-height:1.55;font-weight:300}
+.ksa-visual{background:rgba(28,46,66,0.6);border:1px solid rgba(201,164,74,0.2);border-radius:12px;padding:1.75rem}
+.ksa-law{display:flex;align-items:flex-start;gap:0.75rem;padding:0.875rem 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+.ksa-law:last-child{border:none}
+.law-num{font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--sky);background:rgba(79,168,216,0.1);padding:0.15rem 0.5rem;border-radius:3px;white-space:nowrap;flex-shrink:0}
+.law-txt{font-size:0.8rem;color:rgba(255,255,255,0.6);line-height:1.5}
+.clauses-section{background:var(--navy2)}
+.clauses-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.06);border-radius:10px;overflow:hidden;margin-top:2.5rem}
+.cl-item{display:flex;align-items:center;justify-content:space-between;padding:0.875rem 1.125rem;background:var(--navy2);transition:background 0.15s}
+.cl-item:hover{background:rgba(26,107,154,0.1)}
+.cl-ref{font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--sky);min-width:44px}
+.cl-text{font-size:0.82rem;color:rgba(255,255,255,0.65);flex:1}
+.cl-chk{font-size:0.72rem;color:var(--gold)}
+.cta-section{background:var(--navy2);padding:7rem 4rem;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(201,164,74,0.06) 0%,transparent 70%);pointer-events:none}
+footer{background:var(--navy);border-top:1px solid rgba(255,255,255,0.07);padding:2.5rem 4rem;display:flex;align-items:center;justify-content:space-between}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--gold2)}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{font-size:0.82rem;color:rgba(255,255,255,0.3);text-decoration:none;cursor:pointer;transition:color 0.2s}
+.footer-links a:hover{color:var(--sky)}
+.footer-copy{font-size:0.75rem;color:rgba(255,255,255,0.2)}
+.disclaimer-box{max-width:760px;margin:0 auto;border:1px solid rgba(201,164,74,0.2);border-radius:12px;padding:2.5rem;background:rgba(28,46,66,0.4);text-align:center}
+.disclaimer-box h3{font-size:1.2rem;color:var(--gold2);margin-bottom:0.875rem}
+.disclaimer-box p{font-size:0.875rem;color:rgba(255,255,255,0.45);line-height:1.8;font-weight:300}
+
+/* ── ANIM ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.animate-in{animation:fadeUp 0.65s ease both}
+.d1{animation-delay:0.1s}.d2{animation-delay:0.2s}.d3{animation-delay:0.35s}
+
+@media(max-width:1100px){.hero-card-wrap,.how-grid .flow-visual{display:none}.how-grid,.ksa-grid,.dash-body{grid-template-columns:1fr;gap:2rem}.features-grid{grid-template-columns:1fr 1fr}.pricing-grid{grid-template-columns:1fr}}
+@media(max-width:768px){nav{padding:1rem 1.5rem}.nav-links{display:none}section{padding:4rem 1.5rem}.hero{padding:7rem 1.5rem 4rem}.features-grid{grid-template-columns:1fr}.pricing-grid{grid-template-columns:1fr}.kpi-row{grid-template-columns:1fr 1fr}footer{flex-direction:column;gap:1.25rem;text-align:center}.dash-body{padding:1.25rem}}
+</style>
+</head>
+<body>
+
+<!-- ════════════════ AUTH MODAL ════════════════ -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-logo">Contract<span>IQ</span></div>
+    <h2 class="modal-title" id="modalTitle">Welcome back</h2>
+    <p class="modal-sub" id="modalSub">Sign in to access your FIDIC review tool.</p>
+    <div class="modal-tabs">
+      <button class="modal-tab active" id="tabLogin" onclick="switchTab('login')">Sign in</button>
+      <button class="modal-tab" id="tabRegister" onclick="switchTab('register')">Create account</button>
+    </div>
+    <div class="auth-error" id="authError"></div>
+    <div class="auth-success" id="authSuccess"></div>
+
+    <!-- LOGIN FORM -->
+    <div id="loginForm">
+      <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="your@email.com"></div>
+      <div class="form-group"><label>Password</label><input type="password" id="loginPassword" placeholder="••••••••"></div>
+      <button class="auth-btn" onclick="handleLogin()">Sign in →</button>
+      <div class="auth-note">Demo: use any email + password "demo123" to sign in as a paid user.<br>Or enter your registered credentials.</div>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div id="registerForm" style="display:none">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem">
+        <div class="form-group"><label>First name</label><input type="text" id="regFirst" placeholder="Ahmed"></div>
+        <div class="form-group"><label>Last name</label><input type="text" id="regLast" placeholder="Al-Otaibi"></div>
+      </div>
+      <div class="form-group"><label>Email</label><input type="email" id="regEmail" placeholder="your@email.com"></div>
+      <div class="form-group"><label>Password</label><input type="password" id="regPassword" placeholder="Min. 8 characters"></div>
+      <div class="form-group"><label>Profession</label>
+        <select id="regRole" style="background:rgba(13,27,42,0.7);border:1px solid rgba(79,168,216,0.2);border-radius:6px;padding:0.75rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.875rem;color:var(--white);outline:none;width:100%">
+          <option value="">Select your role</option>
+          <option>Quantity Surveyor</option>
+          <option>Contract Manager</option>
+          <option>Construction Lawyer</option>
+          <option>Project Manager</option>
+          <option>Commercial Manager</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="auth-note" style="text-align:left;margin-bottom:1rem;color:rgba(255,255,255,0.4)">After registering, you will be directed to pay $50 for lifetime access.</div>
+      <button class="auth-btn" onclick="handleRegister()">Create account & pay →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ NAV ════════════════ -->
+<nav>
+  <div class="logo" onclick="showPage('landing')">Contract<span>IQ</span></div>
+  <div class="nav-links" id="navLinks">
+    <a onclick="scrollToSection('how')">How it works</a>
+    <a onclick="scrollToSection('features')">Features</a>
+    <a onclick="scrollToSection('pricing')">Pricing</a>
+    <a onclick="scrollToSection('ksa')">KSA Law</a>
+    <a onclick="openTool()">Try the Tool</a>
+    <a onclick="openModal('login')" class="nav-cta" id="navAuthBtn">Sign in</a>
+  </div>
+  <div class="nav-user" id="navUser" style="display:none">
+    <div class="nav-user-dot"></div>
+    <span id="navUserName"></span>
+    <div style="width:1px;height:16px;background:rgba(255,255,255,0.15)"></div>
+    <a onclick="showPage('dashboard')" style="color:var(--sky);cursor:pointer;font-size:0.85rem">Dashboard</a>
+    <a onclick="handleLogout()" style="color:rgba(255,255,255,0.4);cursor:pointer;font-size:0.85rem">Sign out</a>
+  </div>
+</nav>
+
+<!-- ════════════════ LANDING PAGE ════════════════ -->
+<div class="page active" id="page-landing">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-bg"></div>
+  <div class="hero-content animate-in">
+    <div class="eyebrow">AI-Powered · FIDIC · Saudi Arabia</div>
+    <h1>Review contracts with<br><em>expert-level precision.</em></h1>
+    <p class="hero-desc">The first AI contract review tool built specifically for FIDIC conditions and Saudi Arabian law. Upload your contract. Get a clause-by-clause risk analysis in minutes — not days.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="openTool()">Try the Tool →</button>
+      <button class="btn-secondary" onclick="scrollToSection('how')">See how it works</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">21</div><div class="stat-label">FIDIC clauses reviewed</div></div>
+      <div><div class="stat-num">4</div><div class="stat-label">KSA law layers</div></div>
+      <div><div class="stat-num">&lt;60s</div><div class="stat-label">Review time</div></div>
+      <div><div class="stat-num">$50</div><div class="stat-label">Lifetime access</div></div>
+    </div>
+  </div>
+  <div class="hero-card-wrap animate-in d3">
+    <div class="hero-card">
+      <div class="hc-header">
+        <div class="hc-dot" style="background:#ff5f57"></div>
+        <div class="hc-dot" style="background:#ffbd2e"></div>
+        <div class="hc-dot" style="background:#28c840"></div>
+        <span class="hc-title">Live review — sample contract</span>
+      </div>
+      <div class="cl-row"><span style="color:rgba(255,255,255,0.75);font-size:0.8rem">Cl. 1 — General provisions</span><span class="badge b-ok">Compliant</span></div>
+      <div class="cl-row"><span style="color:rgba(255,255,255,0.75);font-size:0.8rem">Cl. 8 — Delay damages</span><span class="badge b-risk">Risk</span></div>
+      <div class="cl-row"><span style="color:rgba(255,255,255,0.75);font-size:0.8rem">Cl. 13 — Variations</span><span class="badge b-risk">Risk</span></div>
+      <div class="cl-row"><span style="color:rgba(255,255,255,0.75);font-size:0.8rem">Cl. 14 — Payment</span><span class="badge b-warn">Warning</span></div>
+      <div class="cl-row"><span style="color:rgba(255,255,255,0.75);font-size:0.8rem">Cl. 20/21 — Disputes</span><span class="badge b-miss">Missing</span></div>
+      <div class="risk-bar"><span style="color:rgba(255,255,255,0.6)">Overall risk rating</span><span style="color:#E85B5B;font-weight:600">HIGH ●</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="s-label">Process</div>
+  <h2 class="s-title">How the AI evaluates<br>your contract</h2>
+  <p class="s-desc">Eight-stage evaluation pipeline combining FIDIC expertise with Saudi Arabian legal context.</p>
+  <div class="how-grid">
+    <div>
+      <div class="step-item"><div class="step-num">01</div><div class="step-content"><h4>Upload your contract</h4><p>PDF, DOCX, or TXT. The AI extracts all clause text, schedules, and subcontract data.</p></div></div>
+      <div class="step-item"><div class="step-num">02</div><div class="step-content"><h4>Configure your review</h4><p>Select FIDIC book (Red/Yellow/Silver/Gold), project region, value, and review focus.</p></div></div>
+      <div class="step-item"><div class="step-num">03</div><div class="step-content"><h4>Clause-by-clause analysis</h4><p>AI reviews all 21 FIDIC clauses against your contract text, identifying every deviation.</p></div></div>
+      <div class="step-item"><div class="step-num">04</div><div class="step-content"><h4>KSA legal overlay</h4><p>Saudi Civil Transactions Law, ZATCA, Nitaqat, and Heritage regulations applied to every clause.</p></div></div>
+      <div class="step-item"><div class="step-num">05</div><div class="step-content"><h4>Risk rating generated</h4><p>Every clause rated Compliant / Warning / Risk / Missing with an overall score Low–Critical.</p></div></div>
+      <div class="step-item"><div class="step-num">06</div><div class="step-content"><h4>PDF report & Excel tracker</h4><p>Download professional report. Optionally request AI-drafted amendment suggestions.</p></div></div>
+    </div>
+    <div class="flow-visual">
+      <div class="flow-mono">// Evaluation pipeline</div>
+      <div class="fn"><div class="fn-dot" style="background:var(--sky)"></div>Contract document received</div>
+      <div class="fa">↓</div>
+      <div class="fn"><div class="fn-dot" style="background:var(--sky)"></div>Text extraction & clause parsing</div>
+      <div class="fa">↓</div>
+      <div class="fn"><div class="fn-dot" style="background:var(--gold)"></div>Review config — book · region · focus</div>
+      <div class="fa">↓</div>
+      <div class="fn"><div class="fn-dot" style="background:#4DC992"></div>AI reads contract vs. 21 FIDIC clauses</div>
+      <div class="fa">↓</div>
+      <div class="fd"><div class="fd-title">Clause status</div><div class="fd-badges"><span class="badge b-ok">Compliant</span><span class="badge b-warn">Warning</span><span class="badge b-risk">Risk</span><span class="badge b-miss">Missing</span></div></div>
+      <div class="fa">↓</div>
+      <div class="fn"><div class="fn-dot" style="background:#A67BC8"></div>Saudi Civil Transactions Law overlay</div>
+      <div class="fa">↓</div>
+      <div class="fn"><div class="fn-dot" style="background:#888"></div>Overall risk: Low · Medium · High · Critical</div>
+      <div class="fa">↓</div>
+      <div class="fn"><div class="fn-dot" style="background:var(--gold)"></div>PDF report · Excel tracker · Amendments</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+  <div class="s-label">Capabilities</div>
+  <h2 class="s-title">Everything a QS needs<br>before signing</h2>
+  <div class="features-grid">
+    <div class="feat-card"><div class="feat-icon">📋</div><h3>21-clause FIDIC review</h3><p>Every clause from Cl. 1 to Cl. 21 reviewed against your actual contract text — not a generic template.</p></div>
+    <div class="feat-card"><div class="feat-icon">⚖️</div><h3>Saudi Civil Transactions Law</h3><p>Royal Decree M/191 (2021) overlaid on every clause — the legal layer most tools ignore.</p></div>
+    <div class="feat-card"><div class="feat-icon">🏗️</div><h3>All FIDIC books supported</h3><p>Red, Yellow, Silver, Gold, White, and Short Form. Subcontracts, EPC, Design-Build, and Consultant.</p></div>
+    <div class="feat-card"><div class="feat-icon">🎯</div><h3>Risk-rated action register</h3><p>Every issue prioritised Critical → Low with clause reference, recommendation, and responsible party.</p></div>
+    <div class="feat-card"><div class="feat-icon">📄</div><h3>Professional PDF report</h3><p>Branded, structured PDF ready to share with clients, legal teams, or senior management.</p></div>
+    <div class="feat-card"><div class="feat-icon">✍️</div><h3>AI amendment drafting</h3><p>Request AI-drafted contract amendment language for any flagged risk clause.</p></div>
+    <div class="feat-card"><div class="feat-icon">📊</div><h3>Excel contract tracker</h3><p>Export findings into a pre-built contract administration tracker for ongoing project management.</p></div>
+    <div class="feat-card"><div class="feat-icon">🛡️</div><h3>KSA regulatory checks</h3><p>ZATCA VAT, Nitaqat / Saudization, Heritage Commission, and Vision 2030 local content requirements.</p></div>
+    <div class="feat-card"><div class="feat-icon">🔒</div><h3>Secure & confidential</h3><p>Your documents are processed securely. No data stored or shared. Each session is fully isolated.</p></div>
+  </div>
+</section>
+
+<!-- FIDIC CLAUSES -->
+<section class="clauses-section" id="clauses">
+  <div class="s-label">Coverage</div>
+  <h2 class="s-title">All 21 FIDIC clauses covered</h2>
+  <p class="s-desc">Every clause assessed against your specific contract document with full KSA legal context.</p>
+  <div class="clauses-grid">
+    <div class="cl-item"><span class="cl-ref">Cl. 1</span><span class="cl-text">General Provisions & Definitions</span><span class="cl-chk">✦</span></div>
+    <div class="cl-item"><span class="cl-ref">Cl. 2</span><span class="cl-text">The Employer / Main Contractor</span><span class="cl-chk">✦</span></div>
+    <div class="cl-item"><span class="cl-ref">Cl. 3</span><span class="cl-text">The Engineer / Representative</span><span class="cl-chk">✦</span></div>
+    <div class="cl-item"><span class="cl-ref">Cl. 4</span><span class="cl-text">The Contractor / Subcontractor</span><span class="cl-chk">✦</span></div>
+    <div class="cl-item"><span class="cl-ref">Cl. 5</span><span class="cl-text">Design Obligations</span><span class="cl-chk">✦</span></div>
+    <div class="cl-item"><span class="cl-ref">Cl. 6</span><span class="cl-text">Staff, Labour & Saudization</span><span class="cl-chk">✦</span></div>
+    <div class="cl-item"><span class="cl-ref">Cl. 7</span><span class="cl-text">Plant, Materials & Workmanship</span><span class="cl-chk">✦</span></div>
+    <div class="cl-item"><span class="cl-ref">Cl. 8</span><span class="cl-text">Commencement, Delays & Suspension</span><span class="cl-chk">✦</span></div>
+    <div class="cl-item"><span class="cl-ref">Cl. 9</span><span class="cl-text">Tests on Completion</span><span class="cl-chk">✦</span></div>
+    <div class="cl-item"><span class="cl-ref">Cl. 10</span><span class="cl-text">Taking Over Certificate</span><span class="cl-chk">✦</span></div>
+    <div class="cl-item"><span class="cl-ref">Cl. 11</span><span class="cl-text">Defects Liability Period</span><span class="cl-chk">✦</span></div>
+    <div class="cl-item"><span class="cl-ref">Cl. 12</span><span class="cl-text">Measurement & Evaluation</span><span class="cl-chk">✦</span></div>
+    <div class="cl-item"><span class="cl-ref">Cl. 13</span><span class="cl-text">Variations & Adjustments</span><span class="cl-chk">✦</span></div>
+    <div class="cl-item"><span class="cl-ref">Cl. 14</span><span class="cl-text">Contract Price & Payment</span><span class="cl-chk">✦</span></div>
+    <div class="cl-item"><span class="cl-ref">Cl. 15</span><span class="cl-text">Termination by Employer</span><span class="cl-chk">✦</span></div>
+    <div class="cl-item"><span class="cl-ref">Cl. 16</span><span class="cl-text">Suspension & Termination by Contractor</span><span class="cl-chk">✦</span></div>
+    <div class="cl-item"><span class="cl-ref">Cl. 17</span><span class="cl-text">Risk, Liability & Indemnities</span><span class="cl-chk">✦</span></div>
+    <div class="cl-item"><span class="cl-ref">Cl. 18</span><span class="cl-text">Insurance Requirements</span><span class="cl-chk">✦</span></div>
+    <div class="cl-item"><span class="cl-ref">Cl. 19</span><span class="cl-text">Force Majeure / Exceptional Events</span><span class="cl-chk">✦</span></div>
+    <div class="cl-item"><span class="cl-ref">Cl. 20</span><span class="cl-text">Employer's Claims</span><span class="cl-chk">✦</span></div>
+    <div class="cl-item"><span class="cl-ref">Cl. 21</span><span class="cl-text">Disputes & Arbitration</span><span class="cl-chk">✦</span></div>
+    <div class="cl-item"><span class="cl-ref">KSA</span><span class="cl-text">Saudi Civil Transactions Law</span><span class="cl-chk">✦</span></div>
+  </div>
+</section>
+
+<!-- KSA -->
+<section class="ksa-section" id="ksa">
+  <div class="s-label">Saudi Arabia</div>
+  <h2 class="s-title">Built for the Kingdom's<br>legal framework</h2>
+  <div class="ksa-grid">
+    <div>
+      <div class="ksa-item"><div style="font-size:1.25rem">⚖️</div><div><h4>Saudi Civil Transactions Law</h4><p>Royal Decree M/191 (2021) — good faith, LD enforcement, termination rights, and decennial liability.</p></div></div>
+      <div class="ksa-item"><div style="font-size:1.25rem">🧾</div><div><h4>ZATCA VAT & Fatoorah</h4><p>15% VAT and Phase 2 e-invoicing requirements flagged in payment clauses.</p></div></div>
+      <div class="ksa-item"><div style="font-size:1.25rem">👷</div><div><h4>Nitaqat / Saudization</h4><p>Local content requirements checked against Vision 2030 targets. HRSD compliance risks identified.</p></div></div>
+      <div class="ksa-item"><div style="font-size:1.25rem">🏛️</div><div><h4>Heritage Commission</h4><p>H&C Permit requirements, heritage site restrictions, and termination risks for cultural district projects.</p></div></div>
+      <div class="ksa-item"><div style="font-size:1.25rem">📜</div><div><h4>Government Tenders Law</h4><p>Alignment with Saudi Government Tenders and Procurement Law for public sector contracts.</p></div></div>
+    </div>
+    <div class="ksa-visual">
+      <div style="font-size:0.72rem;letter-spacing:0.1em;color:var(--sky);text-transform:uppercase;font-family:'DM Mono',monospace;margin-bottom:1.25rem">// Saudi law provisions</div>
+      <div class="ksa-law"><span class="law-num">Art. 106</span><span class="law-txt">Good faith — contract performance and interpretation</span></div>
+      <div class="ksa-law"><span class="law-num">Art. 176</span><span class="law-txt">Courts may reduce penal LD rates</span></div>
+      <div class="ksa-law"><span class="law-num">Art. 182</span><span class="law-txt">Force majeure under Saudi law</span></div>
+      <div class="ksa-law"><span class="law-num">Art. 443</span><span class="law-txt">10-year decennial liability period</span></div>
+      <div class="ksa-law"><span class="law-num">Art. 444</span><span class="law-txt">Joint contractor / designer liability</span></div>
+      <div class="ksa-law"><span class="law-num">ZATCA</span><span class="law-txt">15% VAT · Fatoorah Phase 2 e-invoicing</span></div>
+      <div class="ksa-law"><span class="law-num">HRSD</span><span class="law-txt">Nitaqat · Local Content Score · Vision 2030</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="s-label" style="text-align:center">Pricing</div>
+  <h2 class="s-title" style="text-align:center">Simple, one-time pricing.<br><em style="font-style:normal;color:var(--gold2)">No subscriptions. Ever.</em></h2>
+  <p class="s-desc" style="margin:0 auto;text-align:center">Pay once. Use forever. Built for QS professionals who review contracts daily.</p>
+  <div class="pricing-grid">
+    <!-- Free -->
+    <div class="price-card">
+      <div class="price-label">Free</div>
+      <div class="price-name">Preview</div>
+      <div class="price-amount"><span class="price-currency">$</span><span class="price-num">0</span></div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>3 clause preview (Cl. 1, Cl. 8, Cl. 14)</li>
+        <li>Basic risk indicator</li>
+        <li>Sample report download</li>
+        <li class="dim">Full 21-clause review</li>
+        <li class="dim">KSA law overlay</li>
+        <li class="dim">PDF export</li>
+        <li class="dim">Excel tracker</li>
+        <li class="dim">Amendment drafting</li>
+      </ul>
+      <button class="btn-secondary btn-full" onclick="openModal('register')">Get started free</button>
+    </div>
+    <!-- Lifetime — Featured -->
+    <div class="price-card featured">
+      <div class="price-label">One-time payment</div>
+      <div class="price-name">Lifetime Access</div>
+      <div class="price-amount"><span class="price-currency">$</span><span class="price-num">50</span><span class="price-period">&nbsp;once</span></div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>Unlimited contract reviews</li>
+        <li>All 21 FIDIC clauses reviewed</li>
+        <li>All 6 FIDIC books supported</li>
+        <li>Full KSA legal overlay (SCTL, ZATCA, Nitaqat)</li>
+        <li>Professional PDF report export</li>
+        <li>Excel contract tracker export</li>
+        <li>AI amendment drafting</li>
+        <li>Priority access to new features</li>
+        <li>All future updates included</li>
+      </ul>
+      <button class="btn-primary btn-full" onclick="handlePayment()" style="justify-content:center">Get lifetime access — $50 →</button>
+    </div>
+    <!-- Team -->
+    <div class="price-card">
+      <div class="price-label">For teams</div>
+      <div class="price-name">Enterprise</div>
+      <div class="price-amount"><span class="price-num" style="font-size:2.2rem;color:var(--sky)">Custom</span></div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>Everything in Lifetime Access</li>
+        <li>Multi-user team accounts</li>
+        <li>API integration</li>
+        <li>Custom FIDIC clause sets</li>
+        <li>White-label reports</li>
+        <li>Saudi regulatory specialist review</li>
+        <li>Dedicated onboarding</li>
+        <li>Priority support</li>
+      </ul>
+      <button class="btn-secondary btn-full" onclick="scrollToSection('contact')">Contact us</button>
+    </div>
+  </div>
+  <p class="money-back">✦ &nbsp; Lifetime access — pay once, use forever &nbsp; · &nbsp; No recurring fees &nbsp; · &nbsp; No subscription traps</p>
+</section>
+
+<!-- DISCLAIMER -->
+<section style="background:var(--navy);padding:4rem">
+  <div class="disclaimer-box">
+    <h3>Important notice</h3>
+    <p>ContractIQ is an AI-assisted analytical screening tool for QS professionals and contract managers. It does not constitute legal advice. All outputs must be validated by a qualified construction lawyer with expertise in FIDIC conditions and Saudi Arabian law before any contractual decision is made.</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <h2 class="s-title" style="text-align:center;font-size:clamp(2rem,3.5vw,3rem)">Ready to review your<br><em style="font-style:normal;color:var(--gold2)">next contract?</em></h2>
+  <p style="font-size:1.05rem;color:rgba(255,255,255,0.5);margin:1rem auto 2.5rem;font-weight:300;position:relative;max-width:480px;text-align:center">Upload your contract and get a full FIDIC review with KSA legal context in under 60 seconds.</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative">
+    <button class="btn-primary" onclick="handlePayment()">Get lifetime access — $50 →</button>
+    <button class="btn-secondary" onclick="openModal('login')">Sign in to existing account</button>
+  </div>
+  <p style="font-size:0.8rem;color:rgba(255,255,255,0.25);margin-top:1.25rem;position:relative">Not a replacement for legal advice · Always validate with qualified construction counsel</p>
+</section>
+
+<footer>
+  <div class="footer-logo">Contract<span style="color:var(--sky)">IQ</span></div>
+  <div class="footer-links">
+    <a onclick="scrollToSection('how')">How it works</a>
+    <a onclick="scrollToSection('features')">Features</a>
+    <a onclick="scrollToSection('pricing')">Pricing</a>
+    <a onclick="scrollToSection('ksa')">KSA Law</a>
+    <a onclick="openTool()">Dashboard</a>
+  </div>
+  <div class="footer-copy">© 2026 ContractIQ · Built for QS & Contract Professionals · Saudi Arabia</div>
+</footer>
+
+</div><!-- /page-landing -->
+
+<!-- ════════════════ PAYMENT GATE ════════════════ -->
+<div class="page" id="page-payment">
+  <div class="payment-gate">
+    <div class="gate-card animate-in">
+      <div class="gate-icon">🔐</div>
+      <h2 class="gate-title">Unlock ContractIQ</h2>
+      <p class="gate-desc">One-time payment of $50 gives you lifetime access to unlimited FIDIC contract reviews with full KSA legal analysis.</p>
+      <div class="gate-price">
+        <div class="gate-price-currency">$</div>
+        <div class="gate-price-num">50</div>
+        <div class="gate-price-detail">
+          <div style="font-size:1rem;font-weight:500;color:var(--white)">Lifetime</div>
+          <div class="gate-price-label">One-time · No subscription</div>
+        </div>
+      </div>
+      <div class="gate-includes">
+        <div class="gate-includes-title">// What's included</div>
+        <div class="gate-feature">Unlimited FIDIC contract reviews — all 21 clauses</div>
+        <div class="gate-feature">All 6 FIDIC books (Red, Yellow, Silver, Gold, White, Short Form)</div>
+        <div class="gate-feature">Saudi Civil Transactions Law · ZATCA · Nitaqat overlay</div>
+        <div class="gate-feature">Professional PDF report & Excel tracker export</div>
+        <div class="gate-feature">AI-drafted contract amendment suggestions</div>
+        <div class="gate-feature">All future updates — forever, at no extra cost</div>
+      </div>
+      <!-- REPLACE href BELOW WITH YOUR STRIPE / PAYPAL / GUMROAD PAYMENT LINK -->
+      <button class="gate-pay-btn" onclick="simulatePayment()">
+        <span>🔒</span> Pay $50 — Get Lifetime Access
+      </button>
+      <div class="gate-login-link">Already paid? <span onclick="openModal('login')">Sign in to your account</span></div>
+      <div class="gate-secure">🔒 &nbsp; Secure payment · Instant access · No subscription</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ DASHBOARD / TOOL ════════════════ -->
+<div class="page" id="page-dashboard">
+  <div class="dashboard">
+    <div class="dash-header">
+      <div class="dash-title">Contract<span>IQ</span> — Review Tool</div>
+      <div class="dash-user">
+        <div id="dashUserAvatar" class="dash-avatar">AO</div>
+        <span id="dashUserName" style="color:rgba(255,255,255,0.7)">User</span>
+        <span style="color:rgba(255,255,255,0.2)">·</span>
+        <span style="color:var(--green);font-size:0.78rem">Lifetime Access</span>
+        <span style="color:rgba(255,255,255,0.2)">·</span>
+        <span onclick="handleLogout()" style="color:rgba(255,255,255,0.4);cursor:pointer;font-size:0.82rem">Sign out</span>
+      </div>
+    </div>
+    <div class="dash-body">
+      <!-- CONFIG PANEL -->
+      <div class="dash-config">
+        <div class="config-title">// Review configuration</div>
+        <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+          <div class="upload-icon-lg">📄</div>
+          <div class="upload-text">Upload contract document</div>
+          <div class="upload-sub-text">PDF · DOCX · TXT — up to 10MB</div>
+        </div>
+        <input type="file" id="fileInput" style="display:none" accept=".pdf,.docx,.txt" onchange="handleFileUpload(event)">
+        <div class="config-group">
+          <label>FIDIC Book</label>
+          <select id="fidic">
+            <option value="red">Red Book — Construction</option>
+            <option value="yellow">Yellow Book — Plant & Design-Build</option>
+            <option value="silver">Silver Book — EPC / Turnkey</option>
+            <option value="gold">Gold Book — Design, Build, Operate</option>
+            <option value="white">White Book — Consultant</option>
+            <option value="green">Short Form (Green Book)</option>
+          </select>
+        </div>
+        <div class="config-group">
+          <label>Project Region</label>
+          <select id="region">
+            <option>Riyadh</option>
+            <option>Jeddah</option>
+            <option>NEOM – Tabuk</option>
+            <option>Dammam / Eastern Province</option>
+            <option>Makkah</option>
+            <option>Red Sea Project</option>
+            <option>Qiddiya</option>
+            <option>Nationwide</option>
+          </select>
+        </div>
+        <div class="config-group">
+          <label>Review Focus</label>
+          <select id="focus">
+            <option value="full">Full FIDIC review — all 21 clauses</option>
+            <option value="risk">Risk & liability focus</option>
+            <option value="payment">Payment & variations focus</option>
+            <option value="dispute">Dispute resolution focus</option>
+            <option value="ksa">KSA regulatory compliance</option>
+          </select>
+        </div>
+        <div class="config-group">
+          <label>Contract Value (SAR)</label>
+          <input type="number" id="cval" placeholder="e.g. 7688860">
+        </div>
+        <button class="analyse-btn" id="analyseBtn" onclick="startAnalysis()" disabled>Analyse Against FIDIC →</button>
+        <div style="margin-top:0.875rem;font-size:0.75rem;color:rgba(255,255,255,0.25);line-height:1.5;text-align:center">Output is AI-assisted. Validate with qualified legal counsel before execution.</div>
+      </div>
+
+      <!-- RESULTS PANEL -->
+      <div class="dash-results" id="dashResults">
+        <div class="results-empty" id="resultsEmpty">
+          <div class="results-empty-icon">📋</div>
+          <div class="results-empty-text">No review yet</div>
+          <div class="results-empty-sub">Upload a contract document and click Analyse to get started</div>
+        </div>
+        <div id="resultsContent" style="display:none"></div>
+        <div class="spinner-wrap" id="spinner" style="display:none">
+          <div class="spinner"></div>
+          <div class="spinner-msg" id="spinnerMsg">Reading contract document...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── STATE ──────────────────────────────────────────────────────────────────────
+let currentUser = null;
+let uploadedFile = null;
+let reviewData = null;
+
+// Demo users database (in production replace with real backend)
+const USERS_KEY = 'contractiq_users';
+const SESSION_KEY = 'contractiq_session';
+
+function getUsers() {
+  try { return JSON.parse(localStorage.getItem(USERS_KEY) || '{}'); } catch { return {}; }
+}
+function saveUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+function saveSession(u) { localStorage.setItem(SESSION_KEY, JSON.stringify(u)); }
+function clearSession() { localStorage.removeItem(SESSION_KEY); }
+function loadSession() {
+  try { return JSON.parse(localStorage.getItem(SESSION_KEY)); } catch { return null; }
+}
+
+// ── PAGE ROUTING ───────────────────────────────────────────────────────────────
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  window.scrollTo(0, 0);
+  updateNav();
+}
+
+function updateNav() {
+  const loginBtn = document.getElementById('navAuthBtn');
+  const navUser  = document.getElementById('navUser');
+  const navLinks = document.getElementById('navLinks');
+  if (currentUser) {
+    loginBtn && (loginBtn.style.display = 'none');
+    navUser.style.display = 'flex';
+    document.getElementById('navUserName').textContent = currentUser.firstName;
+    navLinks.style.display = 'flex';
+  } else {
+    loginBtn && (loginBtn.style.display = '');
+    navUser.style.display = 'none';
+    navLinks.style.display = 'flex';
+  }
+}
+
+function openTool() {
+  if (!currentUser) { showPage('payment'); return; }
+  if (!currentUser.paid) { showPage('payment'); return; }
+  updateDashUser();
+  showPage('dashboard');
+}
+
+function updateDashUser() {
+  if (!currentUser) return;
+  const initials = (currentUser.firstName[0] + (currentUser.lastName[0] || '')).toUpperCase();
+  document.getElementById('dashUserAvatar').textContent = initials;
+  document.getElementById('dashUserName').textContent = currentUser.firstName + ' ' + currentUser.lastName;
+}
+
+function scrollToSection(id) {
+  if (document.getElementById('page-landing').classList.contains('active')) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    showPage('landing');
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 300);
+  }
+}
+
+// ── AUTH MODAL ─────────────────────────────────────────────────────────────────
+function openModal(tab) {
+  document.getElementById('authModal').classList.add('open');
+  switchTab(tab || 'login');
+  clearAuthMessages();
+}
+function closeModal() {
+  document.getElementById('authModal').classList.remove('open');
+  clearAuthMessages();
+}
+function switchTab(tab) {
+  document.getElementById('loginForm').style.display   = tab === 'login' ? '' : 'none';
+  document.getElementById('registerForm').style.display = tab === 'register' ? '' : 'none';
+  document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+  document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+  document.getElementById('modalTitle').textContent = tab === 'login' ? 'Welcome back' : 'Create your account';
+  document.getElementById('modalSub').textContent   = tab === 'login' ? 'Sign in to access your FIDIC review tool.' : 'Join ContractIQ — professional FIDIC review for KSA.';
+  clearAuthMessages();
+}
+function showAuthError(msg) {
+  const el = document.getElementById('authError');
+  el.textContent = msg; el.style.display = '';
+  document.getElementById('authSuccess').style.display = 'none';
+}
+function showAuthSuccess(msg) {
+  const el = document.getElementById('authSuccess');
+  el.textContent = msg; el.style.display = '';
+  document.getElementById('authError').style.display = 'none';
+}
+function clearAuthMessages() {
+  document.getElementById('authError').style.display = 'none';
+  document.getElementById('authSuccess').style.display = 'none';
+}
+
+function handleLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass  = document.getElementById('loginPassword').value;
+  if (!email || !pass) { showAuthError('Please enter your email and password.'); return; }
+
+  // Demo mode: any email + "demo123" = paid user
+  if (pass === 'demo123') {
+    currentUser = { firstName: email.split('@')[0].charAt(0).toUpperCase() + email.split('@')[0].slice(1), lastName: '', email, paid: true };
+    saveSession(currentUser);
+    closeModal();
+    updateNav();
+    updateDashUser();
+    showPage('dashboard');
+    return;
+  }
+
+  const users = getUsers();
+  const user  = users[email];
+  if (!user) { showAuthError('No account found with this email. Please register.'); return; }
+  if (user.password !== btoa(pass)) { showAuthError('Incorrect password. Please try again.'); return; }
+  currentUser = { firstName: user.firstName, lastName: user.lastName, email, paid: user.paid };
+  saveSession(currentUser);
+  closeModal();
+  updateNav();
+  updateDashUser();
+  if (currentUser.paid) { showPage('dashboard'); } else { showPage('payment'); }
+}
+
+function handleRegister() {
+  const first = document.getElementById('regFirst').value.trim();
+  const last  = document.getElementById('regLast').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const pass  = document.getElementById('regPassword').value;
+  const role  = document.getElementById('regRole').value;
+  if (!first || !email || !pass) { showAuthError('Please fill in all required fields.'); return; }
+  if (pass.length < 6) { showAuthError('Password must be at least 6 characters.'); return; }
+  const users = getUsers();
+  if (users[email]) { showAuthError('An account with this email already exists. Please sign in.'); return; }
+  users[email] = { firstName: first, lastName: last, password: btoa(pass), role, paid: false };
+  saveUsers(users);
+  currentUser = { firstName: first, lastName: last, email, paid: false };
+  saveSession(currentUser);
+  closeModal();
+  updateNav();
+  showPage('payment');
+}
+
+function handleLogout() {
+  currentUser = null;
+  clearSession();
+  updateNav();
+  showPage('landing');
+}
+
+// ── PAYMENT ────────────────────────────────────────────────────────────────────
+function handlePayment() {
+  if (!currentUser) { openModal('register'); return; }
+  showPage('payment');
+}
+
+function simulatePayment() {
+  // ── PRODUCTION: Replace this function body with your payment link redirect ──
+  // Example Stripe: window.location.href = 'https://buy.stripe.com/YOUR_LINK';
+  // Example Gumroad: window.location.href = 'https://gumroad.com/l/YOUR_PRODUCT';
+  // After successful payment, Stripe/Gumroad webhook should mark user as paid.
+  // For now, we simulate immediate access:
+  if (!currentUser) { openModal('register'); return; }
+  const users = getUsers();
+  if (users[currentUser.email]) {
+    users[currentUser.email].paid = true;
+    saveUsers(users);
+  }
+  currentUser.paid = true;
+  saveSession(currentUser);
+  updateNav();
+  updateDashUser();
+  showPage('dashboard');
+  setTimeout(() => alert('🎉 Welcome to ContractIQ! Your lifetime access is now active.\n\nTo connect real payments, replace the simulatePayment() function with your Stripe or Gumroad payment link.'), 200);
+}
+
+// ── FILE UPLOAD ────────────────────────────────────────────────────────────────
+function handleFileUpload(e) {
+  const f = e.target.files[0];
+  if (!f) return;
+  uploadedFile = f;
+  const zone = document.getElementById('uploadZone');
+  zone.innerHTML = `<div style="font-size:1.5rem;margin-bottom:0.5rem">📎</div><div class="upload-text" style="color:var(--gold2)">${f.name}</div><div class="upload-sub-text">${(f.size/1024).toFixed(0)} KB — ready to analyse</div>`;
+  zone.style.borderColor = 'var(--gold)';
+  zone.style.background  = 'rgba(201,164,74,0.06)';
+  document.getElementById('analyseBtn').disabled = false;
+}
+
+// ── ANALYSIS ───────────────────────────────────────────────────────────────────
+const msgs = ['Reading contract document...', 'Extracting clause text...', 'Analysing FIDIC conditions...', 'Applying KSA law overlay...', 'Calculating risk ratings...', 'Generating action register...'];
+let msgIdx = 0, msgInterval;
+
+async function startAnalysis() {
+  if (!uploadedFile) return;
+  document.getElementById('resultsEmpty').style.display = 'none';
+  document.getElementById('resultsContent').style.display = 'none';
+  document.getElementById('spinner').style.display = 'block';
+  document.getElementById('analyseBtn').disabled = true;
+  msgIdx = 0;
+  document.getElementById('spinnerMsg').textContent = msgs[0];
+  msgInterval = setInterval(() => {
+    msgIdx = (msgIdx + 1) % msgs.length;
+    document.getElementById('spinnerMsg').textContent = msgs[msgIdx];
+  }, 2500);
+
+  const fidic  = document.getElementById('fidic').value;
+  const region = document.getElementById('region').value;
+  const focus  = document.getElementById('focus').value;
+  const cval   = document.getElementById('cval').value;
+  const bookLabels = { red:'Red Book', yellow:'Yellow Book', silver:'Silver Book', gold:'Gold Book', white:'White Book', green:'Short Form' };
+
+  let fileContent = [];
+  try {
+    if (uploadedFile.type === 'application/pdf') {
+      const b64 = await toBase64(uploadedFile);
+      fileContent = [{ type:'document', source:{ type:'base64', media_type:'application/pdf', data:b64 } }];
+    } else {
+      const txt = await uploadedFile.text();
+      fileContent = [{ type:'text', text: txt.substring(0, 80000) }];
+    }
+  } catch { fileContent = [{ type:'text', text:`[File: ${uploadedFile.name}]` }]; }
+
+  const system = `You are a senior construction law expert specialising in FIDIC contracts for Saudi Arabian projects. Review FIDIC ${bookLabels[fidic]} subcontract conditions with deep knowledge of Saudi Civil Transactions Law (Royal Decree M/191, 2021), ZATCA VAT, Nitaqat / Saudization, Heritage Commission regulations, and KSA construction market practice.
+
+Respond ONLY with a valid JSON object. No markdown, no code fences, no explanation outside JSON.
+
+JSON format:
+{
+  "overall_risk": "Low|Medium|High|Critical",
+  "overall_summary": "2-3 sentence executive summary",
+  "compliant_count": number,
+  "warning_count": number,
+  "risk_count": number,
+  "missing_count": number,
+  "clauses": [
+    {
+      "clause_id": "string",
+      "clause_name": "string",
+      "status": "Compliant|Warning|Risk|Missing",
+      "finding": "Specific finding from the contract (2-3 sentences)",
+      "ksa_note": "KSA-specific consideration or null",
+      "recommendation": "Specific action required or null"
+    }
+  ]
+}`;
+
+  const userMsg = `FIDIC Book: ${bookLabels[fidic]}\nRegion: ${region}\nValue: ${cval ? 'SAR ' + Number(cval).toLocaleString() : 'Not specified'}\nFocus: ${focus}\n\nReview all FIDIC clauses (Cl.1 through Cl.21 plus Saudi Civil Transactions Law alignment).\n\nCONTRACT DOCUMENT:`;
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:4000,
+        system,
+        messages:[{ role:'user', content:[...fileContent, { type:'text', text:userMsg }] }]
+      })
+    });
+    const data = await resp.json();
+    const raw  = data.content.filter(b => b.type === 'text').map(b => b.text).join('');
+    const result = JSON.parse(raw.replace(/```json|```/g,'').trim());
+    reviewData = result;
+    renderResults(result);
+  } catch(e) {
+    clearInterval(msgInterval);
+    document.getElementById('spinner').style.display = 'none';
+    document.getElementById('spinnerMsg').textContent = 'Error during analysis. Please try again.';
+    document.getElementById('spinner').style.display = 'block';
+    document.getElementById('analyseBtn').disabled = false;
+    console.error(e);
+  }
+}
+
+function toBase64(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result.split(',')[1]);
+    r.onerror = () => rej(new Error('Read failed'));
+    r.readAsDataURL(file);
+  });
+}
+
+function renderResults(r) {
+  clearInterval(msgInterval);
+  document.getElementById('spinner').style.display = 'none';
+  document.getElementById('analyseBtn').disabled = false;
+
+  const riskColors = { Low:'var(--green2)',Medium:'var(--amber2)',High:'var(--red2)',Critical:'var(--red2)' };
+  const riskText   = { Low:'var(--green)',Medium:'var(--amber)',High:'var(--red)',Critical:'var(--red)' };
+  const statusMap  = { Compliant:'b-ok', Warning:'b-warn', Risk:'b-risk', Missing:'b-miss' };
+
+  let html = `
+    <div class="kpi-row">
+      <div class="kpi-c" style="background:var(--green2)"><div class="kpi-n" style="color:var(--green)">${r.compliant_count||0}</div><div class="kpi-l" style="color:var(--green)">Compliant</div></div>
+      <div class="kpi-c" style="background:var(--amber2)"><div class="kpi-n" style="color:var(--amber)">${r.warning_count||0}</div><div class="kpi-l" style="color:var(--amber)">Warnings</div></div>
+      <div class="kpi-c" style="background:var(--red2)"><div class="kpi-n" style="color:var(--red)">${r.risk_count||0}</div><div class="kpi-l" style="color:var(--red)">Risks</div></div>
+      <div class="kpi-c" style="background:#F0F0F0"><div class="kpi-n" style="color:#555">${r.missing_count||0}</div><div class="kpi-l" style="color:#555">Missing</div></div>
+    </div>
+    <div class="overall-banner" style="background:${riskColors[r.overall_risk]||'var(--red2)'};border:1px solid ${riskText[r.overall_risk]||'var(--red)'}">
+      <span style="color:${riskText[r.overall_risk]||'var(--red)'};font-weight:500">Overall risk: ${r.overall_risk}</span>
+      <span style="font-size:0.85rem;color:rgba(0,0,0,0.5);max-width:60%;text-align:right">${r.overall_summary}</span>
+    </div>`;
+
+  (r.clauses||[]).forEach((c,i) => {
+    html += `
+    <div class="clause-result">
+      <div class="clause-result-hdr" onclick="toggleClause(${i})">
+        <div class="cr-left">
+          <span class="cr-num">${c.clause_id||''}</span>
+          <span class="cr-name">${c.clause_name||''}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.75rem">
+          <span class="badge ${statusMap[c.status]||'b-miss'}">${c.status}</span>
+          <span class="chevron" id="chev-${i}">▼</span>
+        </div>
+      </div>
+      <div class="cr-body" id="crb-${i}">
+        <div class="cr-section"><div class="cr-section-lbl">Finding</div><div class="cr-section-text">${c.finding||''}</div></div>
+        ${c.ksa_note ? `<div class="cr-section"><div class="cr-section-lbl">KSA consideration</div><div class="cr-section-text" style="font-style:italic">${c.ksa_note}</div></div>` : ''}
+        ${c.recommendation ? `<div class="cr-rec"><strong>Recommendation:</strong> ${c.recommendation}</div>` : ''}
+        ${c.status==='Compliant'&&!c.recommendation ? `<div class="cr-ok">No action required — clause is adequately covered.</div>` : ''}
+        ${(c.status==='Risk'||c.status==='Missing') ? `<div class="cr-risk">Action required — escalate to legal/commercial team before execution.</div>` : ''}
+      </div>
+    </div>`;
+  });
+
+  html += `
+    <div class="export-row">
+      <button class="export-btn" onclick="exportCSV()">Export to Excel (.csv)</button>
+      <button class="export-btn" onclick="alert('PDF export: connect to your backend PDF generation service or use the standalone PDF tool built in this session.')">Export PDF report</button>
+      <button class="export-btn" onclick="alert('Amendment drafting: ask ContractIQ to draft amendments for any specific flagged clause.')">Draft amendments</button>
+    </div>`;
+
+  const container = document.getElementById('resultsContent');
+  container.innerHTML = html;
+  container.style.display = 'block';
+}
+
+function toggleClause(i) {
+  document.getElementById('crb-'+i).classList.toggle('open');
+  document.getElementById('chev-'+i).classList.toggle('open');
+}
+
+function exportCSV() {
+  if (!reviewData||!reviewData.clauses) return;
+  const rows = [['Clause','Status','Finding','KSA Note','Recommendation']];
+  reviewData.clauses.forEach(c => rows.push([c.clause_name,c.status,c.finding,c.ksa_note||'',c.recommendation||'']));
+  const csv = rows.map(r => r.map(v => '"'+(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([csv],{type:'text/csv'})), download:'FIDIC_Review.csv' });
+  a.click();
+}
+
+// ── INIT ───────────────────────────────────────────────────────────────────────
+(function init() {
+  const s = loadSession();
+  if (s && s.email) { currentUser = s; updateNav(); }
+  document.getElementById('authModal').addEventListener('click', e => { if (e.target === document.getElementById('authModal')) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+})();
+</script>
+</body>
+</html>
